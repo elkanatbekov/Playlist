@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "c1f1c036909e3aad43c7648cc9804d94",
+    "entities": [
+      {
+        "tableName": "playlists",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `kind` TEXT, `etag` TEXT, `snippet_publishedAt` TEXT, `snippet_channelId` TEXT, `snippet_title` TEXT, `snippet_description` TEXT, `snippet_thumbnailUrl` TEXT, `content_itemCount` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "etag",
+            "columnName": "etag",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "snippet_publishedAt",
+            "columnName": "snippet_publishedAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "snippet_channelId",
+            "columnName": "snippet_channelId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "snippet_title",
+            "columnName": "snippet_title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "snippet_description",
+            "columnName": "snippet_description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "snippet_thumbnailUrl",
+            "columnName": "snippet_thumbnailUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "content_itemCount",
+            "columnName": "content_itemCount",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c1f1c036909e3aad43c7648cc9804d94')"
+    ]
+  }
+}

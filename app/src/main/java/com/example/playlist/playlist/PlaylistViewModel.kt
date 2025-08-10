@@ -5,16 +5,14 @@ import PlaylistResponse
 import androidx.lifecycle.LiveData
 import com.example.playlist.base.BaseViewModel
 import com.example.playlist.base.data.repo.Repository
+import com.example.playlist.base.data.repo.domain.Resource
 
 class PlaylistViewModel : BaseViewModel() {
 
     private val repo = Repository()
 
-    fun getPlaylist(): LiveData<PlaylistResponse> {
-        return repo.getPlaylist()
-    }
+    val playlist: LiveData<Resource<PlaylistResponse?>> = repo.getPlaylist()
 
-    fun getVideo(playlistId: String): LiveData<PlaylistItemResponse> {
-        return repo.getVideo(playlistId)
-    }
+    fun getVideo(playlistId: String): LiveData<Resource<PlaylistItemResponse?>> =
+        repo.getVideo(playlistId)
 }

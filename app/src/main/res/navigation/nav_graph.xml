@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/playlistFragment">
+    app:startDestination="@id/splashFragment">
 
     <fragment
         android:id="@+id/playlistFragment"
@@ -21,6 +21,14 @@
         android:name="com.example.playlist.playlistvideos.VideosFragment"
         android:label="fragment_playlist_videos"
         tools:layout="@layout/fragment_videos" >
+    </fragment>
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.playlist.splash.SplashFragment"
+        android:label="SplashFragment" >
+        <action
+            android:id="@+id/action_splashFragment_to_playlistFragment"
+            app:destination="@id/playlistFragment" />
     </fragment>
 
 </navigation>

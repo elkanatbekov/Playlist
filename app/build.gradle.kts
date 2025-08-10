@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -17,6 +18,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField( "String","BASE_URL", "\"https://www.googleapis.com/youtube/v3/\"")
         buildConfigField( "String","API_KEY", "\"AIzaSyAJjwaylj8WJdwHq_IpiwfUYMDNpgaYkKo\"")
+
+        ksp {
+            arg("room.schemaLocation", "$projectDir/schemas")
+        }
     }
 
     buildTypes {
@@ -63,7 +68,7 @@ dependencies {
     implementation ("com.squareup.retrofit2:retrofit:2.9.0")
     implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
 
-    //Glide
+    // Glide
     implementation ("com.github.bumptech.glide:glide:4.12.0")
 
     // Lifecycle
@@ -72,4 +77,18 @@ dependencies {
 
     // Interceptor
     implementation("com.squareup.okhttp3:logging-interceptor:5.0.0-alpha.2")
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
+
+    //room
+    val room_version = "2.7.2"
+    implementation("androidx.room:room-runtime:$room_version")
+    implementation("androidx.room:room-ktx:$room_version")
+    ksp("androidx.room:room-compiler:$room_version")
+
+    // Splash screen API
+    implementation("androidx.core:core-splashscreen:1.0.0")
+
+
 }

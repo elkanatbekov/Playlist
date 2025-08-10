@@ -1,14 +1,32 @@
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import java.util.Collections.emptyList
+
 data class PlaylistResponse(
     val kind: String?,
     val etag: String?,
     val nextPageToken: String?,
-    val items: List<Playlist> = emptyList()
+    val items: List<PlaylistDto> = emptyList()
 )
 
-data class Playlist(
+@Entity(tableName = "playlists")
+data class PlaylistEntity(
+    @PrimaryKey
+    val id: String,
     val kind: String?,
     val etag: String?,
-    val id: String?,
+    val snippet_publishedAt: String?,
+    val snippet_channelId: String?,
+    val snippet_title: String?,
+    val snippet_description: String?,
+    val snippet_thumbnailUrl: String?,
+    val content_itemCount: Int?
+)
+
+data class PlaylistDto(
+    val kind: String?,
+    val etag: String?,
+    val id: String,
     val snippet: Snippet?,
     val contentDetails: ContentDetails?
 )
@@ -22,7 +40,7 @@ data class Snippet(
     val channelId: String?,
     val title: String?,
     val description: String?,
-    val thumbnails: Thumbnails = Thumbnails()
+    val thumbnails: Thumbnails?
 )
 
 data class PlaylistItemResponse(
@@ -44,7 +62,7 @@ data class VideoSnippet(
     val channelId: String?,
     val title: String?,
     val description: String?,
-    val thumbnails: Thumbnails = Thumbnails(),
+    val thumbnails: Thumbnails?,
     val resourceId: ResourceId?
 )
 
@@ -54,9 +72,9 @@ data class ResourceId(
 )
 
 data class Thumbnails(
-    val medium: Thumbnail = Thumbnail()
+    val medium: Thumbnail?
 )
 
 data class Thumbnail(
-    val url: String = ""
+    val url: String?
 )
